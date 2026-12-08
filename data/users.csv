@@ -1,0 +1,4 @@
+username,password,role,status
+admin,admin,Admin,Active
+john,john123,Finance,Active
+john,john123,Trainer,Active
