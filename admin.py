@@ -76,5 +76,3 @@ def view_staff():
     for user in users_list:
         if user['role'] in ['trainer', 'finance']:
             print(f"Username: {user['username']}, Role: {user['role']}, Status: {user['status']}")
-
-view_staff()
