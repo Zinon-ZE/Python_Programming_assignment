@@ -32,7 +32,6 @@ def sign_in():
     user = input("Enter your username: ")
     password = input("Enter your password: ")
     users_list = utils.file_read(users_file)
-    print(users_list)
     for user_dict in users_list:
         if user_dict['username'] == user and user_dict['password'] == password and user_dict['status'] == 'Active':
             print("Sign in successful!")

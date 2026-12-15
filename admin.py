@@ -74,5 +74,34 @@ def view_staff():
     users_list = utils.file_read(config.users_file)
     print("Staff List:")
     for user in users_list:
-        if user['role'] in ['trainer', 'finance']:
+        if user['role'] in ['Trainer', 'Finance']:
             print(f"Username: {user['username']}, Role: {user['role']}, Status: {user['status']}")
+
+
+
+def member_account_management():
+    choice = input("Member Account Management:\n1. View Member\n2. Update Member\nEnter your choice: ")
+    match choice:
+        case "1":
+            view_member()
+        case "2":
+            deactivate_member()
+
+def view_member():
+    users_list = utils.file_read(config.users_file)
+    print("Member List:")
+    for user in users_list:
+        if user['role'] == 'Member':
+            print(f"Username: {user['username']}, Status: {user['status']}")
+def update_member():
+    users_list = utils.file_read(config.users_file)
+    username = input("Enter the username of the member to update: ")
+    for user in users_list:
+        if user['username'] == username and user['role'] == 'Member':
+            user['status'] = "Inactive"
+            utils.file_write(config.users_file, users_list)
+            print("Member updated successfully.")
+            return
+
+import utils
+print(utils.__file__)
