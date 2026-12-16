@@ -93,15 +93,37 @@ def view_member():
     for user in users_list:
         if user['role'] == 'Member':
             print(f"Username: {user['username']}, Status: {user['status']}")
-def update_member():
+def deactivate_member():
     users_list = utils.file_read(config.users_file)
-    username = input("Enter the username of the member to update: ")
+    username = input("Enter the username of the member to deactivate: ")
     for user in users_list:
         if user['username'] == username and user['role'] == 'Member':
             user['status'] = "Inactive"
             utils.file_write(config.users_file, users_list)
-            print("Member updated successfully.")
+            print("Member deactivated successfully.")
             return
 
-import utils
-print(utils.__file__)
+def settings():
+    choice = input("Settings:\n1. View Settings\n2. Update Settings\nEnter your choice: ")
+    match choice:
+        case "1":
+            view_settings()
+        case "2":
+            update_settings()
+
+def view_settings():
+    with open(config.settings_file, 'r') as file:
+        settings=file.read()
+        print("Current Settings:")
+        print(settings)
+
+def update_settings():
+    with open(config.settings_file, 'r+') as file:
+              settings=file.read()
+              print("Current Settings:")
+              print(settings)
+    with open(config.settings_file, 'w') as file:
+              new_setting=int(input("Max Booking: "))
+              file.write(f"max_booking={new_setting}")
+
+
