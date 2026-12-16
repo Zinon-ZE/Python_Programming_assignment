@@ -45,5 +45,3 @@ def remove_staff(user_file, username):
         return True
 
 
-users_list = file_read(config.users_file)
-print(users_list)

@@ -32,7 +32,6 @@ def sign_in():
     user = input("Enter your username: ")
     password = input("Enter your password: ")
     users_list = utils.file_read(users_file)
-    print(users_list)
     for user_dict in users_list:
         if user_dict['username'] == user and user_dict['password'] == password and user_dict['status'] == 'Active':
             print("Sign in successful!")
@@ -53,6 +52,17 @@ def sign_in():
             print("Your account is inactive.")
             return
     print("Invalid username or password.")
+def sign_up():
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+    users_list = utils.file_read(users_file)
+    utils.file_append(users_file, {
+        "username": username,
+        "password": password,
+        "role": "Member",
+        "status": "Active"
+    })
+    
 
 
 
